@@ -1,0 +1,9 @@
+{
+  "name": "ব্রাদার্স ইলেকট্রনিক্স এন্ড টেলিকম",
+  "short_name": "ব্রাদার্স দোকান",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f9",
+  "theme_color": "#142d46",
+  "lang": "bn"
+}

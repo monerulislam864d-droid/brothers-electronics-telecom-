@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142d46">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ব্রাদার্স ইলেকট্রনিক্স এন্ড টেলিকম</title>
+<style>
+:root{--navy:#142d46;--gold:#f4c542;--bg:#f3f6f9;--card:#fff;--ink:#17212b;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:var(--navy);color:white;padding:18px 16px 14px;position:sticky;top:0;z-index:3;box-shadow:0 2px 8px #0002}
+header h1{font-size:19px;margin:0 0 4px}header p{margin:0;color:#dbe5ef;font-size:12px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:white;position:sticky;top:72px;z-index:2;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:0;border-radius:20px;padding:9px 13px;background:#edf2f7;color:var(--navy);font-weight:600}
+nav button.active{background:var(--navy);color:white}
+main{max-width:980px;margin:auto;padding:14px}
+.panel{display:none}.panel.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card,.formbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.metric small{color:var(--muted)}.metric strong{display:block;font-size:23px;margin-top:5px}
+h2{font-size:18px;margin:8px 0 12px}h3{font-size:15px;margin:0 0 10px}
+label{display:block;font-size:13px;color:#475569;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;background:white;font:inherit;color:var(--ink)}
+button.primary{background:var(--navy);color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:700}
+button.secondary{background:#e8eef4;color:var(--navy);border:0;border-radius:9px;padding:10px 13px;font-weight:600}
+button.danger{background:#fee2e2;color:#991b1b;border:0;border-radius:8px;padding:8px 10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--muted);font-weight:600}
+.product-img{width:48px;height:48px;object-fit:cover;border-radius:8px;background:#edf2f7}
+.muted{color:var(--muted);font-size:12px}.empty{text-align:center;padding:24px;color:var(--muted)}
+.notice{background:#fff7d6;border:1px solid #f2d77a;border-radius:10px;padding:11px;font-size:13px;margin-bottom:12px}
+.hidden{display:none!important}
+@media(min-width:700px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
+</style>
+</head>
+<body>
+<header><h1>ব্রাদার্স ইলেকট্রনিক্স এন্ড টেলিকম</h1><p>দোকান ব্যবস্থাপনা • অফলাইন সংস্করণ</p></header>
+<nav>
+<button class="active" data-tab="home">ড্যাশবোর্ড</button>
+<button data-tab="products">পণ্য</button>
+<button data-tab="sales">বিক্রি</button>
+<button data-tab="expenses">খরচ</button>
+<button data-tab="reports">রিপোর্ট</button>
+<button data-tab="backup">ব্যাকআপ</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+<div class="notice">এই সংস্করণে তথ্য এই ফোন/ব্রাউজারেই সংরক্ষিত হয়। ব্রাউজারের ডেটা মুছবেন না; নিয়মিত ব্যাকআপ নিন।</div>
+<div class="cards">
+<div class="card metric"><small>আজকের বিক্রি</small><strong id="todaySales">৳০</strong></div>
+<div class="card metric"><small>আজকের আনুমানিক লাভ</small><strong id="todayProfit">৳০</strong></div>
+<div class="card metric"><small>পণ্যের ধরন</small><strong id="productCount">০</strong></div>
+<div class="card metric"><small>মোট স্টক (একক)</small><strong id="stockCount">০</strong></div>
+</div>
+<div class="card"><h3>কম স্টক (৫ বা তার কম)</h3><div id="lowStock" class="muted">কোনো তথ্য নেই</div></div>
+<div class="card"><h3>সাম্প্রতিক বিক্রি</h3><div id="recentSales" class="muted">কোনো বিক্রি নেই</div></div>
+</section>
+
+<section id="products" class="panel">
+<h2>পণ্য ব্যবস্থাপনা</h2>
+<div class="formbox">
+<h3 id="productFormTitle">নতুন পণ্য যোগ করুন</h3>
+<form id="productForm">
+<input type="hidden" id="editProductId">
+<div class="formgrid">
+<div><label>পণ্যের নাম *</label><input id="pName" required placeholder="যেমন: LED বাল্ব ১২W"></div>
+<div><label>বিভাগ</label><select id="pCategory"><option>ইলেকট্রনিকস</option><option>মোবাইল ও এক্সেসরিজ</option><option>গ্যাসের সামগ্রী</option><option>ইলেকট্রিক মালামাল</option><option>অন্যান্য</option></select></div>
+<div><label>ক্রয়মূল্য (৳) *</label><input id="pCost" type="number" min="0" step="0.01" required></div>
+<div><label>বিক্রয়মূল্য (৳) *</label><input id="pPrice" type="number" min="0" step="0.01" required></div>
+<div><label>বর্তমান স্টক *</label><input id="pQty" type="number" min="0" step="1" required></div>
+<div><label>পণ্য কোড / IMEI / সিরিয়াল (ঐচ্ছিক)</label><input id="pCode"></div>
+</div>
+<label>পণ্যের ছবি (ঐচ্ছিক)</label><input id="pImage" type="file" accept="image/*">
+<div class="actions"><button class="primary" type="submit">সংরক্ষণ করুন</button><button class="secondary" type="button" id="cancelEdit">ফর্ম পরিষ্কার</button></div>
+</form>
+</div>
+<div class="card"><h3>পণ্যের তালিকা</h3><input id="productSearch" placeholder="পণ্যের নাম বা কোড দিয়ে খুঁজুন"><div id="productTable"></div></div>
+</section>
+
+<section id="sales" class="panel">
+<h2>পণ্য বিক্রি</h2>
+<div class="formbox">
+<form id="saleForm">
+<label>পণ্য নির্বাচন</label><select id="saleProduct" required></select>
+<div class="row"><div><label>পরিমাণ</label><input id="saleQty" type="number" min="1" value="1" required></div><div><label>বিক্রয়মূল্য/একক (৳)</label><input id="salePrice" type="number" min="0" step=".01" required></div></div>
+<div class="row"><div><label>কাস্টমারের নাম (ঐচ্ছিক)</label><input id="customer" placeholder="নাম"></div><div><label>পেমেন্ট</label><select id="payment"><option value="paid">পরিশোধিত</option><option value="due">বাকি</option></select></div></div>
+<div class="actions"><button class="primary" type="submit">বিক্রি সংরক্ষণ</button></div>
+</form>
+</div>
+<div class="card"><h3>বিক্রির ইতিহাস</h3><div id="salesTable"></div></div>
+</section>
+
+<section id="expenses" class="panel">
+<h2>দৈনিক খরচ</h2>
+<div class="formbox"><form id="expenseForm">
+<label>খরচের বিবরণ *</label><input id="eTitle" required placeholder="যেমন: দোকান ভাড়া">
+<label>টাকার পরিমাণ (৳) *</label><input id="eAmount" type="number" min="0.01" step=".01" required>
+<div class="actions"><button class="primary">খরচ সংরক্ষণ</button></div>
+</form></div>
+<div class="card"><h3>খরচের তালিকা</h3><div id="expenseTable"></div></div>
+</section>
+
+<section id="reports" class="panel">
+<h2>হিসাবের রিপোর্ট</h2>
+<div class="cards">
+<div class="card metric"><small>মোট বিক্রি</small><strong id="allSales">৳০</strong></div>
+<div class="card metric"><small>বিক্রিত পণ্যের ক্রয়মূল্য</small><strong id="allCost">৳০</strong></div>
+<div class="card metric"><small>মোট আনুমানিক লাভ</small><strong id="allProfit">৳০</strong></div>
+<div class="card metric"><small>মোট খরচ</small><strong id="allExpenses">৳০</strong></div>
+</div>
+<div class="card"><p id="netProfit"></p><p class="muted">লাভের হিসাব = বিক্রয়মূল্য − বিক্রিত পণ্যের সংরক্ষিত ক্রয়মূল্য। নিট হিসাব থেকে খরচ বাদ দেওয়া হয়েছে। বাকি বিক্রিও বিক্রির হিসাবে অন্তর্ভুক্ত।</p></div>
+</section>
+
+<section id="backup" class="panel">
+<h2>ডেটা ব্যাকআপ ও পুনরুদ্ধার</h2>
+<div class="notice">নতুন ফোনে তথ্য নিতে: প্রথম ফোন থেকে ব্যাকআপ ডাউনলোড করুন, তারপর দ্বিতীয় ফোনে এই অ্যাপ খুলে সেই ফাইল ইমপোর্ট করুন। এটি স্বয়ংক্রিয় সিঙ্ক নয়।</div>
+<div class="card"><h3>ব্যাকআপ</h3><p class="muted">পণ্য, ছবি, বিক্রি ও খরচ JSON ফাইলে সংরক্ষণ হবে।</p><button class="primary" id="exportBtn">ব্যাকআপ ডাউনলোড</button></div>
+<div class="card"><h3>ব্যাকআপ থেকে ফিরিয়ে আনুন</h3><label>ব্যাকআপ JSON ফাইল নির্বাচন</label><input id="importFile" type="file" accept=".json,application/json"><div class="actions"><button class="secondary" id="importBtn">ডেটা ইমপোর্ট করুন</button></div></div>
+<div class="card"><h3>তথ্য মুছে ফেলা</h3><p class="muted">এটি করলে এই ফোনের সব স্থানীয় তথ্য মুছে যাবে। আগে ব্যাকআপ নিন।</p><button class="danger" id="clearBtn">সব তথ্য মুছুন</button></div>
+</section>
+<footer class="muted" style="text-align:center;padding:18px">ব্রাদার্স ইলেকট্রনিক্স এন্ড টেলিকম • স্থানীয় অফলাইন ডেটা</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
